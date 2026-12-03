@@ -9,7 +9,8 @@ const ITEMS_PER_PUZZLE = 7;
 // seeding: need a repetable number rather than a completely random number so that players playing on the same day get the same puzzle
 
 function getDailySeed(date = new Date()) {
-    // TODO: build a number from the year, month and day
+    // use UTC to avoid timezone issues
+    return date.getUTCFullYear() * 10000 + (date.getUTCMonth() + 1) * 100 + date.getUTCDate();
 }
 
 // TODO: mulberry32(seed) should return a function that gives a
