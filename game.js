@@ -13,9 +13,17 @@ function getDailySeed(date = new Date()) {
     return date.getUTCFullYear() * 10000 + (date.getUTCMonth() + 1) * 100 + date.getUTCDate();
 }
 
-// TODO: mulberry32(seed) should return a function that gives a
-// number in [0, 1) each time it's called, like Math.random() but repeatable.
+// mulberry32(seed) should return a function that gives a number in [0, 1) each time it's called
+// version of mulberry32 from https://github.com/cprosche/mulberry32.git
 function mulberry32(seed) {
+    let a = seed;
+    return function() {
+        a |= 0;
+        a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
 }
 
 // shuffle
