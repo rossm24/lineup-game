@@ -3,7 +3,7 @@
 import { categories } from "./categories.js";
 //import { extraCategories } from "./extraCategories.js";
 
-const allCategories = [...categories, ...extraCategories];
+const allCategories = [...categories/*, ...extraCategories*/];
 const ITEMS_PER_PUZZLE = 7;
 
 // seeding: need a repetable number rather than a completely random number so that players playing on the same day get the same puzzle
@@ -42,14 +42,15 @@ function shuffle(array, random) {
 // selecting the days category 
 
 function pickCategory(seed) {
-    // TODO: choose a category from allCategories using the seed
+    const random = mulberry32(seed)
+    return allCategories[Math.floor(random() * allCategories.length)];
 }
 
 // select items from chosen category 
 
 function pickItems(category, random) {
-    // TODO: shuffle category.items and take ITEMS_PER_PUZZLE.
-    // Think about what to do if two items have the same sort value.
+    const shuffledItems = shuffle(category.items, random);
+    return shuffledItems.slice(0, ITEMS_PER_PUZZLE);
 }
 
 export function getDailyPuzzle(date = new Date()) {
@@ -86,5 +87,5 @@ export function formatValue(item, category) {
 // TODO: checkOrder(playerOrder, category) -> compare against items sorted by getSortValue
 
 // test while building (run with `node game.js` and "type": "module" in package.json):
-// console.log(getDailyPuzzle(new Date("2026-12-03")));
+console.log(getDailyPuzzle(new Date("2026-12-07")));
 // running twice should give the same result
