@@ -369,5 +369,5 @@ export const categories = [
     },
 ];
 
-const sorted = [...categories[0].items].sort((a, b) => a.value - b.value);
-console.log(sorted.map(i => i.name));
+//const sorted = [...categories[0].items].sort((a, b) => a.value - b.value);
+//console.log(sorted.map(i => i.name));
